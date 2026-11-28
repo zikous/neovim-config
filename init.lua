@@ -51,7 +51,7 @@ require("lualine").setup({
     },
     sections = {
         lualine_b = { "branch" },
-        lualine_c = { { "filename", path = 1 } },
+        lualine_c = { { "filename", path = 1 }, "diff" },
         lualine_x = { "diagnostics", "lsp_status", { "filetype", icon_only = true } },
         lualine_z = {},
     },
