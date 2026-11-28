@@ -25,7 +25,7 @@ vim.keymap.set("t", "<Esc><Esc>", [[<C-\><C-n>]])
 
 -- Plugins
 vim.pack.add({
-    "https://github.com/catppuccin/nvim",
+    "https://github.com/navarasu/onedark.nvim",
     "https://github.com/nvim-tree/nvim-web-devicons",
     "https://github.com/nvim-treesitter/nvim-treesitter",
     "https://github.com/nvim-lualine/lualine.nvim",
@@ -41,7 +41,8 @@ vim.pack.add({
 })
 
 -- Theme
-vim.cmd.colorscheme("catppuccin-macchiato")
+require("onedark").setup({ style = "darker" })
+require("onedark").load()
 
 -- Status line
 require("lualine").setup({
