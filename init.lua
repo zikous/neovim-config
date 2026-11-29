@@ -58,7 +58,19 @@ require("lualine").setup({
 })
 
 -- Git signs
-require("gitsigns").setup()
+local gitsigns = require("gitsigns")
+gitsigns.setup()
+vim.keymap.set("n", "<leader>hn", function()
+    gitsigns.nav_hunk("next")
+end)
+vim.keymap.set("n", "<leader>hp", function()
+    gitsigns.nav_hunk("prev")
+end)
+vim.keymap.set("n", "<leader>hd", gitsigns.preview_hunk)
+vim.keymap.set("n", "<leader>hu", gitsigns.reset_hunk)
+vim.keymap.set("n", "<leader>b", function()
+    gitsigns.blame_line({ full = true })
+end)
 
 -- Snacks: explorer, picker and lazygit
 require("snacks").setup({
