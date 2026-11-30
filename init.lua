@@ -8,6 +8,8 @@ vim.o.signcolumn = "yes"
 vim.o.winborder = "rounded"
 vim.o.showmode = false
 vim.o.scrolloff = 8
+vim.o.splitright = true
+vim.o.splitbelow = true
 
 vim.o.expandtab = true
 vim.o.tabstop = 4
@@ -22,6 +24,11 @@ vim.o.undofile = true
 -- Keymaps
 vim.keymap.set("n", "<Esc>", "<cmd>nohlsearch<cr>")
 vim.keymap.set("t", "<Esc><Esc>", [[<C-\><C-n>]])
+vim.api.nvim_create_autocmd("TextYankPost", {
+    callback = function()
+        vim.hl.on_yank()
+    end,
+})
 
 -- Plugins
 vim.pack.add({
@@ -68,12 +75,13 @@ vim.keymap.set("n", "<leader>hp", function()
 end)
 vim.keymap.set("n", "<leader>hd", gitsigns.preview_hunk)
 vim.keymap.set("n", "<leader>hu", gitsigns.reset_hunk)
-vim.keymap.set("n", "<leader>b", function()
+vim.keymap.set("n", "<leader>hb", function()
     gitsigns.blame_line({ full = true })
 end)
 
--- Snacks: explorer, picker and lazygit
-require("snacks").setup({
+-- Snacks: picker, file explorer and lazygit
+local snacks = require("snacks")
+snacks.setup({
     explorer = { enabled = true },
     lazygit = { enabled = true },
     picker = {
@@ -81,20 +89,20 @@ require("snacks").setup({
         sources = { explorer = { layout = { hidden = { "input" } } } },
     },
 })
-vim.keymap.set("n", "<leader>fe", Snacks.explorer.open)
-vim.keymap.set("n", "<leader>ff", Snacks.picker.files)
-vim.keymap.set("n", "<leader>fg", Snacks.picker.grep)
-vim.keymap.set("n", "<leader>fb", Snacks.picker.buffers)
-vim.keymap.set("n", "<leader>fd", Snacks.picker.diagnostics)
-vim.keymap.set("n", "<leader>fr", Snacks.picker.lsp_references)
-vim.keymap.set("n", "gd", Snacks.picker.lsp_definitions)
-vim.keymap.set("n", "<leader>lg", Snacks.lazygit.open)
+vim.keymap.set("n", "<leader>fe", snacks.explorer.open)
+vim.keymap.set("n", "<leader>ff", snacks.picker.files)
+vim.keymap.set("n", "<leader>fg", snacks.picker.grep)
+vim.keymap.set("n", "<leader>fb", snacks.picker.buffers)
+vim.keymap.set("n", "<leader>fd", snacks.picker.diagnostics)
+vim.keymap.set("n", "<leader>fr", snacks.picker.lsp_references)
+vim.keymap.set("n", "gd", snacks.picker.lsp_definitions)
+vim.keymap.set("n", "<leader>lg", snacks.lazygit.open)
 
 -- LSP
 vim.lsp.config("lua_ls", {
     settings = {
         Lua = {
-            diagnostics = { globals = { "vim", "Snacks" } },
+            diagnostics = { globals = { "vim" } },
         },
     },
 })
@@ -143,8 +151,10 @@ cmp.setup({
         ["<Esc>"] = { "cancel", "fallback" },
     },
     completion = {
-        documentation = { auto_show = true },
+        documentation = { auto_show = true, auto_show_delay_ms = 200 },
+        menu = { draw = { treesitter = { "lsp" } } },
     },
+    signature = { enabled = true },
     sources = {
         default = { "lsp", "path", "snippets", "buffer" },
     },
