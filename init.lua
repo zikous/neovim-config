@@ -24,11 +24,6 @@ vim.o.undofile = true
 -- Keymaps
 vim.keymap.set("n", "<Esc>", "<cmd>nohlsearch<cr>")
 vim.keymap.set("t", "<Esc><Esc>", [[<C-\><C-n>]])
-vim.api.nvim_create_autocmd("TextYankPost", {
-    callback = function()
-        vim.hl.on_yank()
-    end,
-})
 
 -- Plugins
 vim.pack.add({
