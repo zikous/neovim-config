@@ -76,6 +76,10 @@ end)
 
 -- Snacks: picker, file explorer and lazygit
 local snacks = require("snacks")
+local icon = snacks.util.icon
+snacks.util.icon = function(name, category, opts)
+    return icon(category == "file" and vim.fs.basename(name) or name, category, opts)
+end
 snacks.setup({
     explorer = { enabled = true },
     lazygit = { enabled = true },
