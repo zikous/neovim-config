@@ -6,6 +6,7 @@ vim.o.number = true
 vim.o.relativenumber = true
 vim.o.signcolumn = "yes"
 vim.o.winborder = "rounded"
+vim.o.fillchars = "eob: "
 vim.o.showmode = false
 vim.o.scrolloff = 8
 vim.o.splitright = true
