@@ -23,7 +23,6 @@ vim.o.clipboard = "unnamedplus"
 vim.o.undofile = true
 
 -- Keymaps
-vim.keymap.set("n", "<Esc>", "<cmd>nohlsearch<cr>")
 vim.keymap.set("t", "<Esc><Esc>", [[<C-\><C-n>]])
 
 -- Plugins
@@ -119,7 +118,6 @@ vim.keymap.set("n", "<leader>ff", snacks.picker.files)
 vim.keymap.set("n", "<leader>fg", snacks.picker.grep)
 vim.keymap.set("n", "<leader>fb", snacks.picker.buffers)
 vim.keymap.set("n", "<leader>fd", snacks.picker.diagnostics)
-vim.keymap.set("n", "<leader>fr", snacks.picker.lsp_references)
 vim.keymap.set("n", "gd", snacks.picker.lsp_definitions)
 vim.keymap.set("n", "<leader>lg", snacks.lazygit.open)
 
