@@ -27,7 +27,7 @@ vim.keymap.set("t", "<Esc><Esc>", [[<C-\><C-n>]])
 
 -- Plugins
 vim.pack.add({
-    "https://github.com/folke/tokyonight.nvim",
+    "https://github.com/catppuccin/nvim",
     "https://github.com/nvim-tree/nvim-web-devicons",
     "https://github.com/nvim-treesitter/nvim-treesitter",
     "https://github.com/nvim-lualine/lualine.nvim",
@@ -43,8 +43,16 @@ vim.pack.add({
 })
 
 -- Theme
-require("tokyonight").setup({ style = "moon" })
-vim.cmd.colorscheme("tokyonight-moon")
+require("catppuccin").setup({ flavour = "mocha" })
+vim.cmd.colorscheme("catppuccin")
+
+-- Git diff counts for the status line, read live from gitsigns
+local function gitsigns_diff()
+    local gs = vim.b.gitsigns_status_dict
+    if gs then
+        return { added = gs.added, modified = gs.changed, removed = gs.removed }
+    end
+end
 
 -- Status line
 require("lualine").setup({
@@ -54,7 +62,7 @@ require("lualine").setup({
     },
     sections = {
         lualine_b = { "branch" },
-        lualine_c = { { "filename", path = 1 }, "diff" },
+        lualine_c = { { "filename", path = 1 }, { "diff", source = gitsigns_diff } },
         lualine_x = { "diagnostics", "lsp_status", { "filetype", icon_only = true } },
         lualine_z = {},
     },
