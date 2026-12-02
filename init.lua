@@ -143,7 +143,7 @@ vim.diagnostic.config({
     },
 })
 
-require("tiny-inline-diagnostic").setup()
+require("tiny-inline-diagnostic").setup({ hi = { background = "Normal" } })
 
 vim.keymap.set("n", "<leader>dn", function()
     vim.diagnostic.jump({ count = 1 })
