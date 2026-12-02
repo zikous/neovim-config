@@ -41,6 +41,7 @@ vim.pack.add({
     "https://github.com/windwp/nvim-autopairs",
     "https://codeberg.org/andyg/leap.nvim",
     "https://github.com/stevearc/conform.nvim",
+    "https://github.com/linux-cultist/venv-selector.nvim",
 })
 
 -- Theme
@@ -51,6 +52,10 @@ require("onedark").setup({
         NormalFloat = { bg = "none" },
         FloatBorder = { bg = "none" },
         Pmenu = { bg = "none" },
+        GitSignsAddPreview = { bg = "#022800" },
+        GitSignsDeletePreview = { bg = "#3d0100" },
+        GitSignsAddInline = { bg = "#2f7a40" },
+        GitSignsDeleteInline = { bg = "#8a3a48" },
     },
 })
 require("onedark").load()
@@ -109,7 +114,10 @@ snacks.setup({
     lazygit = { enabled = true },
     picker = {
         enabled = true,
-        sources = { explorer = { layout = { hidden = { "input" } } } },
+        sources = {
+            explorer = { hidden = true, layout = { hidden = { "input" } } },
+            files = { hidden = true },
+        },
     },
     styles = { lazygit = { border = true } },
 })
@@ -139,6 +147,10 @@ vim.lsp.enable({
     "ts_ls",
     "bashls",
 })
+
+-- Python venv selector
+require("venv-selector").setup()
+vim.keymap.set("n", "<leader>pv", "<cmd>VenvSelect<CR>")
 
 -- Diagnostics
 vim.diagnostic.config({
