@@ -143,12 +143,7 @@ vim.diagnostic.config({
     },
 })
 
-require("tiny-inline-diagnostic").setup({
-    preset = "ghost",
-    options = {
-        multilines = { enabled = true },
-    },
-})
+require("tiny-inline-diagnostic").setup()
 
 vim.keymap.set("n", "<leader>dn", function()
     vim.diagnostic.jump({ count = 1 })
