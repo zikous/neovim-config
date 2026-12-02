@@ -27,7 +27,7 @@ vim.keymap.set("t", "<Esc><Esc>", [[<C-\><C-n>]])
 
 -- Plugins
 vim.pack.add({
-    "https://github.com/catppuccin/nvim",
+    "https://github.com/navarasu/onedark.nvim",
     "https://github.com/nvim-tree/nvim-web-devicons",
     "https://github.com/nvim-treesitter/nvim-treesitter",
     "https://github.com/nvim-lualine/lualine.nvim",
@@ -43,8 +43,8 @@ vim.pack.add({
 })
 
 -- Theme
-require("catppuccin").setup({ flavour = "mocha" })
-vim.cmd.colorscheme("catppuccin")
+require("onedark").setup({ style = "darker" })
+require("onedark").load()
 
 -- Git diff counts for the status line, read live from gitsigns
 local function gitsigns_diff()
