@@ -130,6 +130,10 @@ vim.keymap.set("n", "<leader>fd", snacks.picker.diagnostics)
 vim.keymap.set("n", "gd", snacks.picker.lsp_definitions)
 vim.keymap.set("n", "<leader>lg", snacks.lazygit.open)
 
+-- Python venv selector
+require("venv-selector").setup()
+vim.keymap.set("n", "<leader>pv", "<cmd>VenvSelect<CR>")
+
 -- LSP
 vim.lsp.config("lua_ls", {
     settings = {
@@ -146,22 +150,6 @@ vim.lsp.enable({
     "clangd",
     "ts_ls",
     "bashls",
-})
-
--- Python venv selector
-require("venv-selector").setup()
-vim.keymap.set("n", "<leader>pv", "<cmd>VenvSelect<CR>")
-
--- The cached venv loads before pyright starts, so pass it on attach
-vim.api.nvim_create_autocmd("LspAttach", {
-    callback = function(args)
-        local client = vim.lsp.get_client_by_id(args.data.client_id)
-        local python = require("venv-selector").python()
-        if python and client.settings and client.settings.python then
-            client.settings.python.pythonPath = python
-            client:notify("workspace/didChangeConfiguration", { settings = client.settings })
-        end
-    end,
 })
 
 -- Diagnostics
