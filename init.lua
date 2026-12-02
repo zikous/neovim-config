@@ -50,7 +50,6 @@ require("onedark").setup({
         NormalFloat = { bg = "none" },
         FloatBorder = { bg = "none" },
         Pmenu = { bg = "none" },
-        PmenuSbar = { bg = "none" },
     },
 })
 require("onedark").load()
@@ -110,6 +109,7 @@ snacks.setup({
         enabled = true,
         sources = { explorer = { layout = { hidden = { "input" } } } },
     },
+    styles = { lazygit = { border = true } },
 })
 
 vim.keymap.set("n", "<leader>fe", snacks.explorer.open)
