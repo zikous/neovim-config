@@ -71,6 +71,7 @@ require("lualine").setup({
 -- Git signs
 local gitsigns = require("gitsigns")
 gitsigns.setup()
+
 vim.keymap.set("n", "<leader>hn", function()
     gitsigns.nav_hunk("next")
 end)
@@ -89,6 +90,7 @@ local icon = snacks.util.icon
 snacks.util.icon = function(name, category, opts)
     return icon(category == "file" and vim.fs.basename(name) or name, category, opts)
 end
+
 snacks.setup({
     explorer = { enabled = true },
     lazygit = { enabled = true },
@@ -97,6 +99,7 @@ snacks.setup({
         sources = { explorer = { layout = { hidden = { "input" } } } },
     },
 })
+
 vim.keymap.set("n", "<leader>fe", snacks.explorer.open)
 vim.keymap.set("n", "<leader>ff", snacks.picker.files)
 vim.keymap.set("n", "<leader>fg", snacks.picker.grep)
@@ -114,6 +117,7 @@ vim.lsp.config("lua_ls", {
         },
     },
 })
+
 vim.lsp.enable({
     "lua_ls",
     "rust_analyzer",
@@ -135,12 +139,14 @@ vim.diagnostic.config({
         },
     },
 })
+
 require("tiny-inline-diagnostic").setup({
     preset = "ghost",
     options = {
         multilines = { enabled = true },
     },
 })
+
 vim.keymap.set("n", "<leader>dn", function()
     vim.diagnostic.jump({ count = 1 })
 end)
@@ -151,6 +157,7 @@ end)
 -- Completion
 local cmp = require("blink.cmp")
 cmp.build():pwait()
+
 cmp.setup({
     keymap = {
         ["<CR>"] = { "accept", "fallback" },
@@ -185,6 +192,7 @@ require("conform").setup({
         html = { "prettier" },
     },
 })
+
 vim.keymap.set("n", "<leader>fm", require("conform").format)
 
 -- Treesitter
@@ -199,6 +207,7 @@ require("nvim-treesitter").install({
     "javascript",
     "html",
 })
+
 vim.api.nvim_create_autocmd("FileType", {
     callback = function()
         pcall(vim.treesitter.start)
