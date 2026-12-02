@@ -70,7 +70,10 @@ require("lualine").setup({
 
 -- Git signs
 local gitsigns = require("gitsigns")
-gitsigns.setup({ diff_opts = { internal = false } })
+gitsigns.setup({
+    diff_opts = { internal = false },
+    signs = { changedelete = { text = "┃" } },
+})
 
 vim.keymap.set("n", "<leader>hn", function()
     gitsigns.nav_hunk("next")
