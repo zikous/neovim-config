@@ -75,6 +75,7 @@ require("lualine").setup({
         lualine_x = { "diagnostics", "lsp_status" },
         lualine_z = {},
     },
+    inactive_sections = { lualine_x = {} },
 })
 
 -- Git signs
