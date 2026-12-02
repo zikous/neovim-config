@@ -25,7 +25,7 @@ vim.o.undofile = true
 -- Keymaps
 vim.keymap.set("n", "<Esc>", "<cmd>nohlsearch<cr>")
 vim.keymap.set("t", "<Esc><Esc>", [[<C-\><C-n>]])
-vim.keymap.set("n", "<leader>s", "<cmd>write<cr>")
+vim.keymap.set({ "n", "i", "x", "s" }, "<C-s>", "<cmd>write<cr><esc>")
 
 -- Plugins
 vim.pack.add({
