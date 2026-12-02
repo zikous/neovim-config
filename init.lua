@@ -43,7 +43,7 @@ vim.pack.add({
 })
 
 -- Theme
-require("onedark").setup({ style = "darker" })
+require("onedark").setup({ style = "darker", transparent = true })
 require("onedark").load()
 
 -- Git diff counts for the status line, read live from gitsigns
@@ -70,7 +70,7 @@ require("lualine").setup({
 
 -- Git signs
 local gitsigns = require("gitsigns")
-gitsigns.setup()
+gitsigns.setup({ diff_opts = { internal = false } })
 
 vim.keymap.set("n", "<leader>hn", function()
     gitsigns.nav_hunk("next")
