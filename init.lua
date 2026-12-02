@@ -43,7 +43,7 @@ vim.pack.add({
 })
 
 -- Theme
-require("onedark").setup({ style = "darker" })
+require("onedark").setup({ style = "darker", transparent = true })
 require("onedark").load()
 
 -- Git diff counts for the status line, read live from gitsigns
