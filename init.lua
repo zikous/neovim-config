@@ -39,6 +39,7 @@ vim.pack.add({
     "https://github.com/rachartier/tiny-inline-diagnostic.nvim",
     "https://github.com/saghen/blink.lib",
     "https://github.com/saghen/blink.cmp",
+    "https://github.com/xzbdmw/colorful-menu.nvim",
     "https://github.com/windwp/nvim-autopairs",
     "https://codeberg.org/andyg/leap.nvim",
     "https://github.com/stevearc/conform.nvim",
@@ -165,6 +166,7 @@ end)
 
 -- Completion
 local cmp = require("blink.cmp")
+local colorful_menu = require("colorful-menu")
 cmp.build():pwait()
 
 cmp.setup({
@@ -176,7 +178,17 @@ cmp.setup({
     },
     completion = {
         documentation = { auto_show = true, auto_show_delay_ms = 200 },
-        menu = { draw = { treesitter = { "lsp" } } },
+        menu = {
+            draw = {
+                columns = { { "kind_icon" }, { "label", gap = 1 } },
+                components = {
+                    label = {
+                        text = colorful_menu.blink_components_text,
+                        highlight = colorful_menu.blink_components_highlight,
+                    },
+                },
+            },
+        },
     },
     signature = { enabled = true },
     sources = {
