@@ -63,7 +63,7 @@ require("lualine").setup({
     sections = {
         lualine_b = { "branch" },
         lualine_c = { { "filename", path = 1 }, { "diff", source = gitsigns_diff } },
-        lualine_x = { "diagnostics", "lsp_status", { "filetype", icon_only = true } },
+        lualine_x = { "diagnostics", "lsp_status" },
         lualine_z = {},
     },
 })
