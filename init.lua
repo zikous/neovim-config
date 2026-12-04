@@ -26,8 +26,6 @@ vim.pack.add({
     "https://github.com/navarasu/onedark.nvim",
     "https://github.com/nvim-tree/nvim-web-devicons",
     "https://github.com/nvim-lualine/lualine.nvim",
-    "https://github.com/MunifTanjim/nui.nvim",
-    "https://github.com/folke/noice.nvim",
     -- Navigation
     "https://github.com/folke/snacks.nvim",
     "https://codeberg.org/andyg/leap.nvim",
@@ -38,6 +36,8 @@ vim.pack.add({
     "https://github.com/neovim/nvim-lspconfig",
     "https://github.com/linux-cultist/venv-selector.nvim",
     "https://github.com/rachartier/tiny-inline-diagnostic.nvim",
+    "https://github.com/folke/noice.nvim",
+    "https://github.com/MunifTanjim/nui.nvim",
     "https://github.com/stevearc/conform.nvim",
     -- Files
     "https://github.com/diogo464/hotreload.nvim",
@@ -84,22 +84,6 @@ require("lualine").setup({
         lualine_z = {},
     },
     inactive_sections = { lualine_x = {} },
-})
-
--- Command line, messages and hover
--- (blink.cmp owns completion and signature help, lualine owns LSP status)
-require("noice").setup({
-    lsp = {
-        signature = { enabled = false },
-        progress = { enabled = false },
-    },
-    cmdline = { enabled = false },
-    messages = { enabled = false },
-    popupmenu = { enabled = false },
-    presets = { lsp_doc_border = true },
-    views = {
-        hover = { close = { keys = { "q", "<Esc>" } } },
-    },
 })
 
 -- Picker, explorer and lazygit
@@ -208,6 +192,26 @@ vim.lsp.enable({
     "clangd",
     "ts_ls",
     "bashls",
+})
+
+-- Hover docs
+-- (noice only renders LSP documentation; blink.cmp owns completion and
+-- signature help, lualine owns LSP status, and the cmdline, messages and
+-- notifications stay native)
+require("noice").setup({
+    lsp = {
+        signature = { enabled = false },
+        progress = { enabled = false },
+        message = { enabled = false },
+    },
+    notify = { enabled = false },
+    cmdline = { enabled = false },
+    messages = { enabled = false },
+    popupmenu = { enabled = false },
+    presets = { lsp_doc_border = true },
+    views = {
+        hover = { close = { keys = { "q", "<Esc>" } } },
+    },
 })
 
 -- Diagnostics
