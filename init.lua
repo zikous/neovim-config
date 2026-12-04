@@ -93,6 +93,8 @@ require("noice").setup({
         signature = { enabled = false },
         progress = { enabled = false },
     },
+    cmdline = { enabled = false },
+    messages = { enabled = false },
     popupmenu = { enabled = false },
     presets = { lsp_doc_border = true },
     views = {
