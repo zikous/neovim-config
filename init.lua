@@ -145,7 +145,6 @@ vim.keymap.set("n", "S", "<Plug>(leap-from-window)")
 -- Git
 local gitsigns = require("gitsigns")
 gitsigns.setup({
-    diff_opts = { internal = false },
     signs = { changedelete = { text = "┃" } },
 })
 
