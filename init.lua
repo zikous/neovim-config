@@ -105,6 +105,7 @@ snacks.setup({
     explorer = { enabled = true },
     styles = { lazygit = { border = true } },
     picker = {
+        toggles = { hidden = false, ignored = false },
         -- git status is shown with file name colors, not icons
         icons = {
             git = {
