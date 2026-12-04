@@ -20,6 +20,22 @@ vim.o.undofile = true
 
 vim.keymap.set("t", "<Esc><Esc>", [[<C-\><C-n>]])
 
+-- Reload buffers when their files change on disk
+local watcher = assert(vim.uv.new_fs_event())
+local debounce = assert(vim.uv.new_timer())
+
+watcher:start(vim.uv.cwd(), { recursive = true }, function()
+    debounce:start(
+        100,
+        0,
+        vim.schedule_wrap(function()
+            if vim.fn.getcmdwintype() == "" then
+                vim.cmd.checktime()
+            end
+        end)
+    )
+end)
+
 -- Plugins
 vim.pack.add({
     -- Appearance
