@@ -103,6 +103,7 @@ local show_all = { hidden = true, ignored = true, exclude = { ".git" } }
 
 snacks.setup({
     explorer = { enabled = true },
+    styles = { lazygit = { border = true } },
     picker = {
         -- git status is shown with file name colors, not icons
         icons = {
