@@ -56,6 +56,7 @@ require("onedark").setup({
         Pmenu = { bg = "none" },
         GitSignsAddPreview = { bg = "#022800" },
         GitSignsDeletePreview = { bg = "#3d0100" },
+        GitSignsChange = { fg = "$yellow" },
         SnacksPickerGitStatusUntracked = { fg = "$green" },
     },
 })
