@@ -1,7 +1,6 @@
--- General
+-- Options
 vim.g.mapleader = " "
 
--- Options
 vim.o.number = true
 vim.o.relativenumber = true
 vim.o.signcolumn = "yes"
@@ -11,37 +10,40 @@ vim.o.showmode = false
 vim.o.scrolloff = 8
 vim.o.splitright = true
 vim.o.splitbelow = true
-
 vim.o.expandtab = true
 vim.o.tabstop = 4
 vim.o.shiftwidth = 4
-
 vim.o.ignorecase = true
 vim.o.smartcase = true
-
 vim.o.clipboard = "unnamedplus"
 vim.o.undofile = true
 
--- Keymaps
 vim.keymap.set("t", "<Esc><Esc>", [[<C-\><C-n>]])
 
 -- Plugins
 vim.pack.add({
+    -- Appearance
     "https://github.com/navarasu/onedark.nvim",
     "https://github.com/nvim-tree/nvim-web-devicons",
-    "https://github.com/nvim-treesitter/nvim-treesitter",
     "https://github.com/nvim-lualine/lualine.nvim",
-    "https://github.com/lewis6991/gitsigns.nvim",
+    "https://github.com/MunifTanjim/nui.nvim",
+    "https://github.com/folke/noice.nvim",
+    -- Navigation
     "https://github.com/folke/snacks.nvim",
+    "https://codeberg.org/andyg/leap.nvim",
+    -- Git
+    "https://github.com/lewis6991/gitsigns.nvim",
+    -- Language
+    "https://github.com/nvim-treesitter/nvim-treesitter",
     "https://github.com/neovim/nvim-lspconfig",
+    "https://github.com/linux-cultist/venv-selector.nvim",
     "https://github.com/rachartier/tiny-inline-diagnostic.nvim",
+    "https://github.com/stevearc/conform.nvim",
+    -- Completion
     "https://github.com/saghen/blink.lib",
     "https://github.com/saghen/blink.cmp",
     "https://github.com/xzbdmw/colorful-menu.nvim",
     "https://github.com/windwp/nvim-autopairs",
-    "https://codeberg.org/andyg/leap.nvim",
-    "https://github.com/stevearc/conform.nvim",
-    "https://github.com/linux-cultist/venv-selector.nvim",
 })
 
 -- Theme
@@ -54,13 +56,12 @@ require("onedark").setup({
         Pmenu = { bg = "none" },
         GitSignsAddPreview = { bg = "#022800" },
         GitSignsDeletePreview = { bg = "#3d0100" },
-        GitSignsAddInline = { bg = "#2f7a40" },
-        GitSignsDeleteInline = { bg = "#8a3a48" },
+        SnacksPickerGitStatusUntracked = { fg = "$green" },
     },
 })
 require("onedark").load()
 
--- Git diff counts for the status line, read live from gitsigns
+-- Status line
 local function gitsigns_diff()
     local gs = vim.b.gitsigns_status_dict
     if gs then
@@ -68,7 +69,6 @@ local function gitsigns_diff()
     end
 end
 
--- Status line
 require("lualine").setup({
     options = {
         section_separators = "",
@@ -83,7 +83,63 @@ require("lualine").setup({
     inactive_sections = { lualine_x = {} },
 })
 
--- Git signs
+-- Command line, messages and hover
+-- (blink.cmp owns completion and signature help, lualine owns LSP status)
+require("noice").setup({
+    lsp = {
+        signature = { enabled = false },
+        progress = { enabled = false },
+    },
+    popupmenu = { enabled = false },
+    presets = { lsp_doc_border = true },
+    views = {
+        hover = { close = { keys = { "q", "<Esc>" } } },
+    },
+})
+
+-- Picker, explorer and lazygit
+local snacks = require("snacks")
+local show_all = { hidden = true, ignored = true, exclude = { ".git" } }
+
+snacks.setup({
+    explorer = { enabled = true },
+    picker = {
+        -- git status is shown with file name colors, not icons
+        icons = {
+            git = {
+                staged = "",
+                added = "",
+                deleted = "",
+                ignored = "",
+                modified = "",
+                renamed = "",
+                unmerged = "",
+                untracked = "",
+            },
+        },
+        sources = {
+            files = show_all,
+            grep = show_all,
+            explorer = vim.tbl_extend("error", show_all, {
+                git_status_open = true,
+                layout = { hidden = { "input" } },
+            }),
+        },
+    },
+})
+
+vim.keymap.set("n", "<leader>ff", snacks.picker.files)
+vim.keymap.set("n", "<leader>fg", snacks.picker.grep)
+vim.keymap.set("n", "<leader>fb", snacks.picker.buffers)
+vim.keymap.set("n", "<leader>fd", snacks.picker.diagnostics)
+vim.keymap.set("n", "<leader>fe", snacks.explorer.open)
+vim.keymap.set("n", "gd", snacks.picker.lsp_definitions)
+
+-- Leap
+vim.keymap.set({ "n", "x", "o" }, "s", "<Plug>(leap)")
+vim.keymap.set("n", "S", "<Plug>(leap-from-window)")
+
+-- Git
 local gitsigns = require("gitsigns")
 gitsigns.setup({
     diff_opts = { internal = false },
@@ -101,36 +157,32 @@ vim.keymap.set("n", "<leader>hu", gitsigns.reset_hunk)
 vim.keymap.set("n", "<leader>hb", function()
     gitsigns.blame_line({ full = true })
 end)
-
--- Snacks: picker, file explorer and lazygit
-local snacks = require("snacks")
-local icon = snacks.util.icon
-snacks.util.icon = function(name, category, opts)
-    return icon(category == "file" and vim.fs.basename(name) or name, category, opts)
-end
-
-snacks.setup({
-    explorer = { enabled = true },
-    lazygit = { enabled = true },
-    picker = {
-        enabled = true,
-        sources = {
-            explorer = { hidden = true, layout = { hidden = { "input" } } },
-            files = { hidden = true },
-        },
-    },
-    styles = { lazygit = { border = true } },
-})
-
-vim.keymap.set("n", "<leader>fe", snacks.explorer.open)
-vim.keymap.set("n", "<leader>ff", snacks.picker.files)
-vim.keymap.set("n", "<leader>fg", snacks.picker.grep)
-vim.keymap.set("n", "<leader>fb", snacks.picker.buffers)
-vim.keymap.set("n", "<leader>fd", snacks.picker.diagnostics)
-vim.keymap.set("n", "gd", snacks.picker.lsp_definitions)
 vim.keymap.set("n", "<leader>lg", snacks.lazygit.open)
 
--- Python venv selector
+-- Treesitter
+require("nvim-treesitter").install({
+    "rust",
+    "lua",
+    "python",
+    "c",
+    "cpp",
+    "bash",
+    "typescript",
+    "javascript",
+    "html",
+    "vim",
+    "regex",
+    "markdown",
+    "markdown_inline",
+})
+
+vim.api.nvim_create_autocmd("FileType", {
+    callback = function()
+        pcall(vim.treesitter.start)
+    end,
+})
+
+-- Python venv (must be set up before the LSP)
 require("venv-selector").setup()
 vim.keymap.set("n", "<leader>pv", "<cmd>VenvSelect<CR>")
 
@@ -165,7 +217,7 @@ vim.diagnostic.config({
     },
 })
 
-require("tiny-inline-diagnostic").setup({ hi = { background = "Normal" } })
+require("tiny-inline-diagnostic").setup({ transparent_bg = true })
 
 vim.keymap.set("n", "<leader>dn", function()
     vim.diagnostic.jump({ count = 1 })
@@ -174,12 +226,25 @@ vim.keymap.set("n", "<leader>dp", function()
     vim.diagnostic.jump({ count = -1 })
 end)
 
--- Completion
-local cmp = require("blink.cmp")
-local colorful_menu = require("colorful-menu")
-cmp.build():pwait()
+-- Formatting
+require("conform").setup({
+    default_format_opts = { lsp_format = "fallback" },
+    formatters_by_ft = {
+        python = { "ruff_format" },
+        javascript = { "prettier" },
+        typescript = { "prettier" },
+        html = { "prettier" },
+    },
+})
 
-cmp.setup({
+vim.keymap.set("n", "<leader>fm", require("conform").format)
+
+-- Completion
+local blink = require("blink.cmp")
+local colorful_menu = require("colorful-menu")
+blink.build():pwait()
+
+blink.setup({
     keymap = {
         ["<CR>"] = { "accept", "fallback" },
         ["<Tab>"] = { "select_next", "fallback" },
@@ -201,46 +266,6 @@ cmp.setup({
         },
     },
     signature = { enabled = true },
-    sources = {
-        default = { "lsp", "path", "snippets", "buffer" },
-    },
 })
 
--- Auto pairs
 require("nvim-autopairs").setup()
-
--- Leap
-vim.keymap.set({ "n", "x", "o" }, "s", "<Plug>(leap)")
-vim.keymap.set("n", "S", "<Plug>(leap-from-window)")
-
--- Format
-require("conform").setup({
-    default_format_opts = { lsp_format = "fallback" },
-    formatters_by_ft = {
-        python = { "ruff_format" },
-        javascript = { "prettier" },
-        typescript = { "prettier" },
-        html = { "prettier" },
-    },
-})
-
-vim.keymap.set("n", "<leader>fm", require("conform").format)
-
--- Treesitter
-require("nvim-treesitter").install({
-    "rust",
-    "lua",
-    "python",
-    "c",
-    "cpp",
-    "bash",
-    "typescript",
-    "javascript",
-    "html",
-})
-
-vim.api.nvim_create_autocmd("FileType", {
-    callback = function()
-        pcall(vim.treesitter.start)
-    end,
-})
