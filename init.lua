@@ -17,6 +17,8 @@ vim.o.ignorecase = true
 vim.o.smartcase = true
 vim.o.clipboard = "unnamedplus"
 vim.o.undofile = true
+-- stops the extra cursors that flash while moving
+vim.o.termsync = false
 
 vim.keymap.set("t", "<Esc><Esc>", [[<C-\><C-n>]])
 
