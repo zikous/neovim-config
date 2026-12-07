@@ -121,6 +121,12 @@ snacks.setup({
     },
 })
 
+-- snacks passes full paths, but devicons only knows dotfiles like .gitignore by name
+local icon = snacks.util.icon
+snacks.util.icon = function(name, ...)
+    return icon(vim.fs.basename(name), ...)
+end
+
 vim.keymap.set("n", "<leader>ff", snacks.picker.files)
 vim.keymap.set("n", "<leader>fg", snacks.picker.grep)
 vim.keymap.set("n", "<leader>fb", snacks.picker.buffers)
