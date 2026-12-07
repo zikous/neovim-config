@@ -130,6 +130,7 @@ end
 vim.keymap.set("n", "<leader>ff", snacks.picker.files)
 vim.keymap.set("n", "<leader>fg", snacks.picker.grep)
 vim.keymap.set("n", "<leader>fb", snacks.picker.buffers)
+vim.keymap.set("n", "<leader>fl", snacks.picker.lines)
 vim.keymap.set("n", "<leader>fd", snacks.picker.diagnostics)
 vim.keymap.set("n", "<leader>fe", snacks.explorer.open)
 vim.keymap.set("n", "gd", snacks.picker.lsp_definitions)
