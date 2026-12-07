@@ -51,7 +51,8 @@ vim.pack.add({
 })
 
 -- Theme
-require("onedark").setup({
+local onedark = require("onedark")
+onedark.setup({
     style = "darker",
     transparent = true,
     highlights = {
@@ -64,7 +65,7 @@ require("onedark").setup({
         SnacksPickerGitStatusUntracked = { fg = "$green" },
     },
 })
-require("onedark").load()
+onedark.load()
 
 -- Status line
 local function gitsigns_diff()
@@ -246,7 +247,8 @@ vim.keymap.set("n", "<leader>dp", function()
 end)
 
 -- Formatting
-require("conform").setup({
+local conform = require("conform")
+conform.setup({
     default_format_opts = { lsp_format = "fallback" },
     formatters_by_ft = {
         python = { "ruff_format" },
@@ -256,7 +258,7 @@ require("conform").setup({
     },
 })
 
-vim.keymap.set("n", "<leader>fm", require("conform").format)
+vim.keymap.set("n", "<leader>fm", conform.format)
 
 -- Completion
 local blink = require("blink.cmp")
