@@ -267,6 +267,10 @@ conform.setup({
         typescript = { "prettier" },
         html = { "prettier" },
     },
+    formatters = {
+        -- --aosp = 4-space indent instead of google-java-format's default 2
+        ["google-java-format"] = { prepend_args = { "--aosp" } },
+    },
 })
 
 vim.keymap.set("n", "<leader>fm", conform.format)
