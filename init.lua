@@ -219,6 +219,19 @@ vim.lsp.config("jdtls", {
     cmd_env = { JAVA_HOME = vim.env.HOMEBREW_PREFIX .. "/opt/openjdk" },
 })
 
+-- jdtls lists some code actions twice (quickassist and source.*), so show each title once
+local code_action = vim.lsp.buf.code_action
+vim.lsp.buf.code_action = function(opts)
+    local seen = {}
+    code_action(vim.tbl_extend("keep", opts or {}, {
+        filter = function(action)
+            local first = not seen[action.title]
+            seen[action.title] = true
+            return first
+        end,
+    }))
+end
+
 -- Hover docs
 -- (noice only renders LSP documentation; blink.cmp owns completion and
 -- signature help, lualine owns LSP status, and the cmdline, messages and
