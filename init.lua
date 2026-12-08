@@ -65,6 +65,8 @@ onedark.setup({
         GitSignsDeletePreview = { bg = "#3d0100" },
         GitSignsChange = { fg = "$yellow" },
         SnacksPickerGitStatusUntracked = { fg = "$green" },
+        -- jdtls sends public/private/class as modifier tokens, which onedark leaves unstyled
+        ["@lsp.type.modifier"] = { fg = "$purple" },
     },
 })
 onedark.load()
