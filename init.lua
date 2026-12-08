@@ -120,7 +120,6 @@ snacks.setup({
             grep = show_all,
             explorer = vim.tbl_extend("error", show_all, {
                 git_status_open = true,
-                layout = { hidden = { "input" } },
             }),
         },
     },
