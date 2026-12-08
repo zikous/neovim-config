@@ -36,7 +36,6 @@ vim.pack.add({
     -- Language
     "https://github.com/nvim-treesitter/nvim-treesitter",
     "https://github.com/neovim/nvim-lspconfig",
-    "https://github.com/nvim-java/nvim-java",
     "https://github.com/mfussenegger/nvim-dap",
     "https://github.com/linux-cultist/venv-selector.nvim",
     "https://github.com/rachartier/tiny-inline-diagnostic.nvim",
@@ -199,11 +198,6 @@ vim.lsp.config("lua_ls", {
     },
 })
 
--- Java (nvim-java must be set up before enabling jdtls)
-require("java").setup({
-    spring_boot_tools = { enable = false },
-})
-
 vim.lsp.enable({
     "lua_ls",
     "rust_analyzer",
@@ -212,6 +206,11 @@ vim.lsp.enable({
     "ts_ls",
     "bashls",
     "jdtls",
+})
+
+-- jdtls needs a newer Java than the JAVA_HOME of the shell
+vim.lsp.config("jdtls", {
+    cmd_env = { JAVA_HOME = vim.env.HOMEBREW_PREFIX .. "/opt/openjdk" },
 })
 
 -- Hover docs
