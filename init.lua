@@ -36,6 +36,7 @@ vim.pack.add({
     -- Language
     "https://github.com/nvim-treesitter/nvim-treesitter",
     "https://github.com/neovim/nvim-lspconfig",
+    "https://github.com/mfussenegger/nvim-jdtls",
     "https://github.com/mfussenegger/nvim-dap",
     "https://github.com/linux-cultist/venv-selector.nvim",
     "https://github.com/rachartier/tiny-inline-diagnostic.nvim",
@@ -207,6 +208,9 @@ vim.lsp.enable({
     "bashls",
     "jdtls",
 })
+
+-- nvim-jdtls registers the client commands jdtls needs (code action dialogs, workspace edits)
+require("jdtls")
 
 -- jdtls needs a newer Java than the JAVA_HOME of the shell
 vim.lsp.config("jdtls", {
