@@ -36,6 +36,8 @@ vim.pack.add({
     -- Language
     "https://github.com/nvim-treesitter/nvim-treesitter",
     "https://github.com/neovim/nvim-lspconfig",
+    "https://github.com/nvim-java/nvim-java",
+    "https://github.com/mfussenegger/nvim-dap",
     "https://github.com/linux-cultist/venv-selector.nvim",
     "https://github.com/rachartier/tiny-inline-diagnostic.nvim",
     "https://github.com/folke/noice.nvim",
@@ -166,6 +168,8 @@ require("nvim-treesitter").install({
     "python",
     "c",
     "cpp",
+    "java",
+    "xml",
     "bash",
     "typescript",
     "javascript",
@@ -195,6 +199,11 @@ vim.lsp.config("lua_ls", {
     },
 })
 
+-- Java (nvim-java must be set up before enabling jdtls)
+require("java").setup({
+    spring_boot_tools = { enable = false },
+})
+
 vim.lsp.enable({
     "lua_ls",
     "rust_analyzer",
@@ -202,6 +211,7 @@ vim.lsp.enable({
     "clangd",
     "ts_ls",
     "bashls",
+    "jdtls",
 })
 
 -- Hover docs
@@ -252,6 +262,7 @@ conform.setup({
     default_format_opts = { lsp_format = "fallback" },
     formatters_by_ft = {
         python = { "ruff_format" },
+        java = { "google-java-format" },
         javascript = { "prettier" },
         typescript = { "prettier" },
         html = { "prettier" },
