@@ -225,15 +225,7 @@ vim.keymap.set("n", "<leader>cm", "<cmd>Mason<CR>")
 
 vim.lsp.config("*", { capabilities = blink.get_lsp_capabilities() })
 
-vim.lsp.config("lua_ls", {
-	settings = {
-		Lua = {
-			runtime = { version = "LuaJIT" },
-			workspace = { library = { vim.env.VIMRUNTIME }, checkThirdParty = false },
-		},
-	},
-})
-
+vim.lsp.config("lua_ls", { settings = { Lua = { diagnostics = { globals = { "vim" } } } } })
 require("mason-lspconfig").setup({ automatic_enable = true })
 
 -- Hover docs
