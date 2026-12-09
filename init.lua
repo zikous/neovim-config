@@ -271,7 +271,21 @@ end)
 
 -- Formatting
 local conform = require("conform")
-conform.setup({ default_format_opts = { lsp_format = "fallback" } })
+conform.setup({
+	default_format_opts = { lsp_format = "fallback" },
+	formatters_by_ft = {
+		python = { "ruff_format" },
+		java = { "google-java-format" },
+		javascript = { "prettier" },
+		typescript = { "prettier" },
+		html = { "prettier" },
+		rust = { "rustfmt" },
+	},
+	formatters = {
+		-- --aosp = 4-space indent instead of google-java-format's default 2
+		["google-java-format"] = { prepend_args = { "--aosp" } },
+	},
+})
 
 vim.keymap.set("n", "<leader>fm", conform.format)
 
