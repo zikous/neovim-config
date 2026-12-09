@@ -234,8 +234,6 @@ vim.lsp.config("lua_ls", {
 	},
 })
 
-require("jdtls")
-vim.lsp.config("jdtls", { cmd_env = { JAVA_HOME = vim.env.JDTLS_JAVA_HOME } })
 require("mason-lspconfig").setup({ automatic_enable = true })
 
 -- Hover docs
