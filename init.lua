@@ -178,6 +178,11 @@ require("nvim-treesitter").install({
 	"regex",
 	"markdown",
 	"markdown_inline",
+	"yaml",
+	"json",
+	"css",
+	"toml",
+	"dockerfile",
 })
 
 vim.api.nvim_create_autocmd("FileType", {
@@ -274,12 +279,20 @@ local conform = require("conform")
 conform.setup({
 	default_format_opts = { lsp_format = "fallback" },
 	formatters_by_ft = {
+		lua = { "stylua" },
 		python = { "ruff_format" },
 		java = { "google-java-format" },
 		javascript = { "prettier" },
 		typescript = { "prettier" },
 		html = { "prettier" },
+		css = { "prettier" },
+		json = { "prettier" },
+		yaml = { "prettier" },
+		markdown = { "prettier" },
 		rust = { "rustfmt" },
+		c = { "clang-format" },
+		cpp = { "clang-format" },
+		sh = { "shfmt" },
 	},
 	formatters = {
 		-- --aosp = 4-space indent instead of google-java-format's default 2
