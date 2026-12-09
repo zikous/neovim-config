@@ -137,6 +137,7 @@ vim.keymap.set("n", "<leader>fl", snacks.picker.lines)
 vim.keymap.set("n", "<leader>fd", snacks.picker.diagnostics)
 vim.keymap.set("n", "<leader>fe", snacks.explorer.open)
 vim.keymap.set("n", "gd", snacks.picker.lsp_definitions)
+vim.keymap.set("n", "grr", snacks.picker.lsp_references)
 
 -- Leap
 vim.keymap.set({ "n", "x", "o" }, "s", "<Plug>(leap)")
