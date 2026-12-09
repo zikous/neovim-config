@@ -238,25 +238,6 @@ require("jdtls")
 vim.lsp.config("jdtls", { cmd_env = { JAVA_HOME = vim.env.JDTLS_JAVA_HOME } })
 require("mason-lspconfig").setup({ automatic_enable = true })
 
--- Deduplicate code actions
-local code_action = vim.lsp.buf.code_action
-vim.lsp.buf.code_action = function(opts)
-	opts = opts or {}
-	local seen = {}
-	local filter = opts.filter
-
-	code_action(vim.tbl_extend("force", opts, {
-		filter = function(action, client_id)
-			if filter and not filter(action, client_id) then
-				return false
-			end
-			local first = not seen[action.title]
-			seen[action.title] = true
-			return first
-		end,
-	}))
-end
-
 -- Hover docs
 require("noice").setup({
 	lsp = {
