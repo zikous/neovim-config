@@ -66,10 +66,11 @@ onedark.setup({
 		GitSignsDeletePreview = { bg = "#3d0100" },
 		GitSignsChange = { fg = "$yellow" },
 		SnacksPickerGitStatusUntracked = { fg = "$green" },
-		["@lsp.type.modifier"] = { fg = "$purple" },
 	},
 })
 onedark.load()
+-- jdtls sends modifiers as @lsp.type.modifier, which links to @type.qualifier and onedark leaves that uncolored
+vim.api.nvim_set_hl(0, "@type.qualifier", { link = "@keyword.modifier" })
 
 -- Status line
 local function gitsigns_diff()
