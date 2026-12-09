@@ -94,7 +94,7 @@ require("lualine").setup({
 	inactive_sections = { lualine_x = {} },
 })
 
--- Picker, explorer and lazygit
+-- Picker, explorer, lazygit and lazydocker
 local snacks = require("snacks")
 local show_all = { hidden = true, ignored = true, exclude = { ".git" } }
 
@@ -160,6 +160,9 @@ vim.keymap.set("n", "<leader>hb", function()
 	gitsigns.blame_line({ full = true })
 end)
 vim.keymap.set("n", "<leader>lg", snacks.lazygit.open)
+vim.keymap.set("n", "<leader>ld", function()
+	snacks.terminal("lazydocker", { win = { style = "lazygit" } })
+end)
 
 -- Treesitter
 require("nvim-treesitter").install({
